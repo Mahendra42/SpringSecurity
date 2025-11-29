@@ -1,0 +1,64 @@
+Spring security :
+
+Securing your web application from unwanted peoples with the help of authentication and authorization concepts mainly
+
+Authentication : represent who you are [identified with the help of username and password].
+Authorization : represent, what you are allowed to do in this project[identified based on the role to your profile].
+
+Spring Security Architecture :
+-----------------------------------
+
+┌─────────────────┐    ┌──────────────────┐    ┌─────────────────┐
+│ Authentication  │    │ Authentication   │    │  UserDetails    │
+│    Filter       │───▶│    Manager       │───▶│    Service      │
+│ (e.g., Basic,   │    │ (ProviderManager)│    │                 │
+│   Form, JWT)    │    │                  │    │                 │
+└─────────────────┘    └──────────────────┘    └─────────────────┘
+         │                       │                       │
+         │                       │                       ▼
+         │                       │            ┌─────────────────────┐
+         │                       │            │   UserDetails       │
+         │                       │            │  Implementation    │
+         │                       │            │ (InMemory, JDBC,    │
+         │                       │            │   Custom, etc.)     │
+         │                       │            └─────────────────────┘
+         │                       │
+         ▼                       ▼
+┌─────────────────┐    ┌──────────────────┐
+│ Authentication  │    │ Authentication   │
+│   Token         │    │   Provider       │
+│ (UsernamePass,  │    │ (Dao, JWT, etc.) │
+│  JWT, etc.)     │    │                  │
+└─────────────────┘    └──────────────────┘
+
+
+FormBased authentication : are stateful , maintains jessionid at client side cookie and server side session storage.
+Basic Auth and JWT : are stateless.
+
+CSRF : Cross Site Request Forgery : when ever victim clicks a malacious site, the malacious site internally calls to victim app.
+        which internally stateful, by which sessionid has been shared and its been validated with server and does the malacious activity.
+
+        in order to avoid that spring security or other security frameworks providing the csrf token to the intial response to the request , there by when user submits the request it validates the token if its valid it process else rejects.
+
+
+CQRS : Cross Origin Resource Sharing :
+        especially added on the top of controller or on the rest endpoint stating that allow only request from those host etc.
+
+
+
+JWT : JSON WEB TOKEN :
+-----------------------
+Contains 3 parts : Header(algo info), Payload(user info) and Signature(signature info)
+
+blog for JWT implementation : https://medium.com/@ashokreddy20020427/why-every-application-needs-security-and-how-spring-security-jwt-protect-your-apis-5a8703fb6ad1
+
+
+Role Based Authorization :
+---------------------------
+@Secured
+@PreAuthorise("HasRole()")
+
+
+we can then at class and method level.
+
+

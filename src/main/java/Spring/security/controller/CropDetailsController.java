@@ -11,4 +11,9 @@ public class CropDetailsController {
     public String getHello() {
         return "Hello welcome to spring Security...";
     }
+
+    @GetMapping("/crop_details")
+    public String cropDetails() {
+        return "Hello. welcome to Crop Details Application...";
+    }
 }
